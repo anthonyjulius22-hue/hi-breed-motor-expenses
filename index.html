@@ -1,0 +1,425 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#10251d">
+  <meta name="description" content="Track income, expenses, fuel, mileage and profit for your Haojue 125-8K.">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hi-Breed Moto">
+
+  <title>Hi-Breed Motor Expenses</title>
+
+  <!-- Android PWA Manifest -->
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Application Icons -->
+  <link rel="icon" href="./assets/icons/hibreed-moto-icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/hibreed-moto-icon-192.png">
+
+  <!-- Original SVG Icon -->
+  <link rel="alternate icon" href="./icon.svg" type="image/svg+xml">
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">HB</div>
+      <div>
+        <strong>HI-BREED</strong>
+        <span>MOTOR TRACKER</span>
+      </div>
+    </div>
+
+    <div class="bike-label">HAOJUE 125-8K</div>
+  </header>
+
+  <main class="container">
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">MOTORCYCLE FINANCIAL LOGBOOK</p>
+        <h1>Your money. <span>Your mileage.</span></h1>
+        <p class="muted">
+          Record every cedi earned and spent.
+          See your operating result at a glance.
+        </p>
+      </div>
+
+      <div class="welcome-icon" aria-hidden="true">🏍️</div>
+    </section>
+
+    <!-- FINANCIAL SUMMARY -->
+    <section class="summary-grid" aria-label="Financial summary">
+
+      <article class="summary-card income-card">
+        <div class="card-label">INCOME THIS MONTH</div>
+        <div class="metric" id="monthIncome">GH₵0.00</div>
+        <div class="card-foot">Money received</div>
+      </article>
+
+      <article class="summary-card expense-card">
+        <div class="card-label">EXPENSES THIS MONTH</div>
+        <div class="metric" id="monthExpenses">GH₵0.00</div>
+        <div class="card-foot">Money actually spent</div>
+      </article>
+
+      <article class="summary-card profit-card">
+        <div class="card-label">NET PROFIT THIS MONTH</div>
+        <div class="metric" id="monthProfit">GH₵0.00</div>
+        <div class="card-foot">Income minus expenses</div>
+      </article>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions">
+      <button class="action-button primary" id="showIncome" type="button">
+        ＋ Record income
+      </button>
+
+      <button class="action-button secondary" id="showExpense" type="button">
+        － Record expense
+      </button>
+    </section>
+
+    <!-- TRANSACTION FORM -->
+    <section class="panel form-panel" id="entryPanel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow" id="formEyebrow">NEW TRANSACTION</p>
+          <h2 id="formTitle">Record income</h2>
+        </div>
+
+        <button class="text-button" id="closeForm" type="button">
+          Close
+        </button>
+      </div>
+
+      <form id="transactionForm">
+
+        <input type="hidden" id="transactionType" value="income">
+
+        <div class="form-grid">
+
+          <label>
+            Category
+            <select id="category" required></select>
+          </label>
+
+          <label>
+            Amount (GH₵)
+            <input
+              id="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g. 50.00"
+              required
+            >
+          </label>
+
+          <label>
+            Date
+            <input id="date" type="date" required>
+          </label>
+
+          <label>
+            Odometer reading (km)
+            <input
+              id="odometer"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="Optional"
+            >
+          </label>
+
+          <label id="litresWrap" class="hidden">
+            Fuel quantity (litres)
+            <input
+              id="litres"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g. 3.5"
+            >
+          </label>
+
+          <div id="fullTankWrap" class="full-width hidden">
+            <label class="checkbox-label">
+              <input type="checkbox" id="fullTank">
+
+              <span>
+                <strong>Full tank filled</strong>
+                <small>
+                  Tick this when you fill the motorcycle's tank completely.
+                </small>
+              </span>
+            </label>
+          </div>
+
+          <label class="full-width">
+            Note (optional)
+            <input
+              id="note"
+              type="text"
+              maxlength="160"
+              placeholder="e.g. Morning passenger trips"
+            >
+          </label>
+
+        </div>
+
+        <div class="form-actions">
+          <button class="action-button primary" type="submit" id="saveButton">
+            Save transaction
+          </button>
+
+          <button class="action-button secondary" type="button" id="cancelForm">
+            Cancel
+          </button>
+        </div>
+
+        <p class="form-message" id="formMessage" role="status"></p>
+
+      </form>
+    </section>
+
+    <!-- FINANCIAL REPORTS -->
+    <section class="panel reports-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">FINANCIAL PERFORMANCE</p>
+          <h2>Financial Reports</h2>
+        </div>
+      </div>
+
+      <label class="report-period-label" for="reportPeriod">
+        Select reporting period
+      </label>
+
+      <select id="reportPeriod">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly" selected>Monthly</option>
+        <option value="yearly">Yearly</option>
+        <option value="all">All time</option>
+      </select>
+
+      <div class="report-grid">
+
+        <article class="report-card">
+          <span>Total income</span>
+          <strong id="reportIncome">GH₵0.00</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Total expenses</span>
+          <strong id="reportExpenses">GH₵0.00</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Net profit / loss</span>
+          <strong id="reportProfit">GH₵0.00</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Transactions</span>
+          <strong id="reportCount">0</strong>
+        </article>
+
+      </div>
+
+      <p id="reportPeriodLabel" class="muted small">
+        Showing this month's performance.
+      </p>
+
+    </section>
+
+    <!-- OPERATING SUMMARY AND BACKUP -->
+    <section class="two-column">
+
+      <article class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MOTORCYCLE OVERVIEW</p>
+            <h2>Operating summary</h2>
+          </div>
+        </div>
+
+        <div class="stat-line">
+          <span>All-time income</span>
+          <strong id="allIncome">GH₵0.00</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>All-time expenses</span>
+          <strong id="allExpenses">GH₵0.00</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>All-time net profit</span>
+          <strong id="allProfit">GH₵0.00</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Latest odometer</span>
+          <strong id="latestOdometer">Not recorded</strong>
+        </div>
+
+        <div class="stat-line">
+          <span>Fuel recorded</span>
+          <strong id="totalLitres">0.00 L</strong>
+        </div>
+
+      </article>
+
+      <article class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">RECORD KEEPING</p>
+            <h2>Backup & export</h2>
+          </div>
+        </div>
+
+        <p class="muted small">
+          Your entries are saved in this browser on this device.
+          Make regular backups so you can restore them if you change
+          phones or clear browser data.
+        </p>
+
+        <div class="stack-actions">
+
+          <button class="action-button secondary" id="backupButton" type="button">
+            Download backup (JSON)
+          </button>
+
+          <button class="action-button secondary" id="csvButton" type="button">
+            Export transactions (CSV)
+          </button>
+
+          <label class="file-button">
+            Restore backup
+            <input
+              type="file"
+              id="restoreInput"
+              accept="application/json,.json"
+            >
+          </label>
+
+        </div>
+
+        <p class="form-message" id="backupMessage" role="status"></p>
+
+      </article>
+
+    </section>
+
+    <!-- FUEL AND MILEAGE INSIGHTS -->
+    <section class="panel insights-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">MOTORCYCLE PERFORMANCE</p>
+          <h2>Fuel & Mileage Insights</h2>
+        </div>
+      </div>
+
+      <div class="report-grid">
+
+        <article class="report-card">
+          <span>Total fuel purchased</span>
+          <strong id="insightTotalFuel">0.00 L</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Full tanks recorded</span>
+          <strong id="insightFullTanks">0</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Distance since last full tank</span>
+          <strong id="insightDistance">Not available</strong>
+        </article>
+
+        <article class="report-card">
+          <span>Fuel economy</span>
+          <strong id="insightEconomy">Not available</strong>
+        </article>
+
+      </div>
+
+      <p class="muted small" id="fuelInsightMessage">
+        Record fuel purchases and mark full tanks to calculate fuel economy.
+      </p>
+
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+    <section class="panel history-panel">
+
+      <div class="panel-heading history-heading">
+
+        <div>
+          <p class="eyebrow">YOUR RECORDS</p>
+          <h2>Transaction history</h2>
+        </div>
+
+        <select id="historyFilter" aria-label="Filter transactions">
+          <option value="all">All transactions</option>
+          <option value="income">Income only</option>
+          <option value="expense">Expenses only</option>
+        </select>
+
+      </div>
+
+      <div id="transactionList" class="transaction-list">
+        <div class="empty-state">
+          No transactions yet. Record your first income or expense above.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <strong>HI-BREED TECHNOLOGY</strong> · Racing With Technology
+
+      <p>Version 1.0 starter · Keep your backup files safe.</p>
+    </footer>
+
+  </main>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script src="./app.js"></script>
+
+  <!-- SERVICE WORKER REGISTRATION -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch((error) => {
+            console.error("Service worker registration failed:", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
