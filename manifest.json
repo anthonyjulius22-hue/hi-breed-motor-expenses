@@ -1,0 +1,27 @@
+
+{
+  "id": "./",
+  "name": "Hi-Breed Motor Expenses",
+  "short_name": "Hi-Breed Moto",
+  "description": "Professional motorcycle income, expenses, fuel and mileage tracker for Haojue 125-8K.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f3",
+  "theme_color": "#10251d",
+  "icons": [
+    {
+      "src": "./assets/icons/hibreed-moto-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/hibreed-moto-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
